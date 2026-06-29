@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#010204"/>
+      <stop offset="1" stop-color="#08111f"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" x2="1">
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="0.55" stop-color="#22d3ee"/>
+      <stop offset="1" stop-color="#fb923c"/>
+    </linearGradient>
+    <filter id="blur">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+  </defs>
+  <rect width="640" height="420" rx="42" fill="url(#bg)"/>
+  <ellipse cx="320" cy="220" rx="230" ry="96" fill="#1e40af" opacity="0.18" filter="url(#blur)"/>
+  <g opacity="0.92">
+    <script type="application/ecmascript"><![CDATA[]]></script>
+    <path d="M86 302 C140 224 190 326 244 250 C310 160 360 314 420 222 C472 144 522 256 568 174" fill="none" stroke="url(#glow)" stroke-width="7" stroke-linecap="round"/>
+    <path d="M86 320 C148 274 194 344 250 286 C318 212 368 346 424 270 C474 206 520 286 568 234" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.22"/>
+  </g>
+  <g fill="#dffbff" opacity="0.72">
+    <circle cx="190" cy="225" r="3"/>
+    <circle cx="252" cy="175" r="4"/>
+    <circle cx="318" cy="210" r="3"/>
+    <circle cx="404" cy="188" r="4"/>
+    <circle cx="500" cy="152" r="3"/>
+  </g>
+  <text x="52" y="76" fill="#ffffff" font-size="30" font-family="Inter, sans-serif" font-weight="800" letter-spacing="4">SONIC</text>
+  <text x="52" y="112" fill="#8adcf5" font-size="22" font-family="Inter, sans-serif" font-weight="700" letter-spacing="3">TOPOGRAPHY</text>
+</svg>
+

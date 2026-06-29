@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DancePlugin-SonicTopography</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #010204;
+        color: #f8fafc;
+        font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+      }
+      canvas {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      .hud {
+        position: fixed;
+        left: 24px;
+        top: 20px;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .hud h1 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+      .hud p {
+        margin: 8px 0 0;
+        color: rgba(248, 250, 252, 0.62);
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="stage"></canvas>
+    <div class="hud">
+      <h1>Sonic Topography</h1>
+      <p>DancingMusic Dance plugin preview</p>
+    </div>
+    <script type="module">
+      import Plugin from '../dist/index.js?_=demo';
+
+      const canvas = document.getElementById('stage');
+      const plugin = new Plugin();
+      const resize = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.max(1, Math.floor(window.innerWidth * dpr));
+        canvas.height = Math.max(1, Math.floor(window.innerHeight * dpr));
+        plugin.resize(canvas.width, canvas.height);
+      };
+      plugin.init(canvas);
+      plugin.updateSettings({
+        currentSong: {
+          title: 'Sonic Topography',
+          artist: 'DancingMusic',
+          lyrics: [
+            { time: 0, text: '让声音变成一块呼吸的地图' },
+            { time: 6, text: '低频推动地形 中频展开方向' },
+            { time: 12, text: '高频点亮边缘和流星' },
+          ],
+        },
+      });
+      resize();
+      window.addEventListener('resize', resize);
+
+      let last = performance.now();
+      let time = 0;
+      function frame(now) {
+        const delta = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        time += delta;
+        const frequencyData = new Uint8Array(512);
+        for (let i = 0; i < frequencyData.length; i++) {
+          const low = Math.max(0, Math.sin(time * 3.6 - i * 0.05));
+          const high = Math.max(0, Math.sin(time * 13.0 + i * 0.19));
+          const falloff = 1 - i / frequencyData.length;
+          frequencyData[i] = Math.floor((low * falloff * 0.9 + high * 0.18) * 255);
+        }
+        const beat = Math.sin(time * Math.PI * 2) > 0.93;
+        plugin.updateSettings({ currentTime: time % 18 });
+        plugin.render({
+          frequencyData,
+          timeDomainData: new Uint8Array(256),
+          bassLevel: frequencyData[2] / 255,
+          midLevel: frequencyData[32] / 255,
+          trebleLevel: frequencyData[140] / 255,
+          volume: 0.6,
+          energy: 0.52 + Math.sin(time * 2.1) * 0.2,
+          beatDetected: beat,
+          bpm: 120,
+          bassChange: beat ? 1 : 0,
+          volumeChange: beat ? 0.7 : 0,
+          rhythm: {
+            bands: {
+              sub: frequencyData[1] / 255,
+              kick: frequencyData[3] / 255,
+              low: frequencyData[8] / 255,
+              body: frequencyData[18] / 255,
+              vocal: frequencyData[46] / 255,
+              snap: frequencyData[120] / 255,
+              mid: frequencyData[60] / 255,
+              treble: frequencyData[180] / 255,
+              volume: 0.6,
+              energy: 0.7,
+            },
+            onset: { bass: beat ? 1 : 0, energy: beat ? 0.8 : 0, score: beat ? 1 : 0 },
+            section: { energy: 0.7, low: 0.6, lift: 0.5, dynamics: 1.2, density: 0.5, climax: Math.max(0, Math.sin(time * 0.25)), bloom: 0.4 },
+            beat: { hit: beat, time, strength: beat ? 0.9 : 0, confidence: 0.9, score: beat ? 1 : 0, low: 0.6, body: 0.5, vocal: 0.4, snap: 0.3, mass: 0.6, sharpness: 0.4, tempoAssist: false, tempoGap: 0, tempoConfidence: 0.9, combo: beat ? 'downbeat' : 'none', source: 'realtime' },
+            pulse: beat ? 1 : 0,
+            bass: frequencyData[3] / 255,
+            mid: frequencyData[50] / 255,
+            treble: frequencyData[180] / 255,
+            energy: 0.7,
+          },
+        }, delta, true);
+        requestAnimationFrame(frame);
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
+
