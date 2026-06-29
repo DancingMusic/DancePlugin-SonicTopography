@@ -1,7 +1,6 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import type { AudioData, DancePlugin, DancePluginConfig, LyricLine } from '@dancingmusic/plugin-sdk';
-import thumbnailUrl from './sonic-topography-thumbnail.svg';
 import { AdaptiveTrigger, SonicAudioMapper, type SonicBands } from './audio';
 import { createMapMaterial, type RippleUniform } from './shader';
 import {
@@ -115,6 +114,7 @@ const MAX_RIPPLES = 10;
 const MAX_METEORS = 20;
 const MAX_PARTICLES = 220;
 const CLICK_DRAG_THRESHOLD = 7;
+const thumbnailUrl = 'https://cdn.jsdelivr.net/gh/DancingMusic/DancePlugin-SonicTopography@v1.0.1/docs/assets/sonic-topography-cover.png';
 
 function clamp01(value: number): number {
   return Math.max(0, Math.min(1, value));
@@ -144,7 +144,7 @@ export default class SonicTopographyPlugin implements DancePlugin {
     name: 'Sonic Topography',
     description: '移植 Sonic Topography 3D 音乐地形：音频驱动柱体、地面 EQ、涟漪、流星和舞台歌词。',
     author: 'DancingMusic',
-    version: '1.0.0',
+    version: '1.0.1',
     category: 'geometric',
     price: 0,
     thumbnail: thumbnailUrl,

@@ -1,6 +1,6 @@
 {
   "name": "@dancingmusic/dance-plugin-sonic-topography",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sonic Topography terrain visualizer plugin for DancingMusic.",
   "type": "module",
   "module": "./dist/index.js",
@@ -52,4 +52,3 @@
     "vitest": "^4.0.15"
   }
 }
-
